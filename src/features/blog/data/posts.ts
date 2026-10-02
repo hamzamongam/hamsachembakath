@@ -8,7 +8,7 @@ export const blogPosts: BlogPost[] = [
       "Building Scalable Web Apps: A Deep Dive into Modern Architecture and Tech Stacks",
     excerpt:
       "Discover the architectural decisions, modern tech stack, and Feature-Driven Development (FDD) approach that power highly scalable, robust web applications today.",
-    date: "May 31, 2026",
+    date: "2026-05-31",
     readTime: "8 min read",
     author: {
       name: "Hamsa",
@@ -128,7 +128,7 @@ export const blogPosts: BlogPost[] = [
       "Next.js vs TanStack Start: Why Developers are Switching Gears in 2026",
     excerpt:
       "A deep dive into the shifting developer sentiment. Is Next.js fatigue real? Why is TanStack Start gaining so much love? We explore the key differences and why you might want to make the switch.",
-    date: "Jan 15, 2026",
+    date: "2026-01-15",
     readTime: "8 min read",
     author: {
       name: "Hamsa",
@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
     title: "LLMO: Optimizing Websites for AI and Search Engines",
     excerpt:
       "The web is entering a new phase. Websites are no longer just for humans or search engines—they are being consumed by LLMs. Learn how to optimize for the AI-driven future.",
-    date: "Jan 16, 2026",
+    date: "2026-01-16",
     readTime: "5 min read",
     author: {
       name: "Hamsa",

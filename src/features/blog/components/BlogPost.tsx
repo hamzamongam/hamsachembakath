@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
+import { formatBlogDate } from "../data/format-date";
 import type { BlogPost as BlogPostType } from "../data/types";
 
 export function BlogPost({ post }: { post: BlogPostType }) {
@@ -46,7 +47,7 @@ export function BlogPost({ post }: { post: BlogPostType }) {
             </div>
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
-              <span>{post.date}</span>
+              <span>{formatBlogDate(post.date)}</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" />

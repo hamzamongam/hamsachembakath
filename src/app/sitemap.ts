@@ -1,19 +1,20 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/features/blog/data/posts";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://hamsadev.com";
+  const baseUrl = SITE_URL;
 
   // Static routes
   const routes = ["", "/blog"].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
+    // Omit lastModified until a reliable content modification date is recorded.
   }));
 
   // Dynamic blog routes
   const posts = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date).toISOString().split("T")[0],
+    lastModified: post.date,
   }));
 
   return [...routes, ...posts];

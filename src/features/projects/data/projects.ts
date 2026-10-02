@@ -7,6 +7,21 @@ export const projectsData: ProjectsData = {
     "A collection of products where I drove technical architecture and business impact.",
   items: [
     {
+      title: "Zangler",
+      role: "Full-Stack Developer",
+      description:
+        "A full-stack e-commerce platform for fishing tackle and angling equipment. Built with TanStack Start and oRPC, it brings together a responsive storefront, customer accounts, and an admin dashboard for managing products, inventory, and order fulfillment.",
+      outcomes: [
+        "Built a product catalog with variants and configurable storefront sections",
+        "Integrated Razorpay and cash-on-delivery checkout with shipping workflows",
+        "Implemented role-based access and admin tools for inventory and order management",
+      ],
+      tags: ["TanStack Start", "oRPC", "Prisma", "PostgreSQL", "Razorpay"],
+      links: {
+        demo: "http://zangler.in/",
+      },
+    },
+    {
       title: "CPL Arena",
       role: "Full-Stack Developer",
       description:

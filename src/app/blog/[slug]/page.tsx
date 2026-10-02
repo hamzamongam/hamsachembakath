@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/features/blog/components/BlogPost";
 import { blogPosts } from "@/features/blog/data/posts";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{
@@ -14,7 +16,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
 
@@ -24,21 +28,20 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
+  const metadata = pageMetadata(
+    post.title,
+    post.excerpt,
+    `/blog/${post.slug}`,
+    post.coverImage,
+  );
   return {
-    title: `${post.title} | Hamsa's Blog`,
-    description: post.excerpt,
+    ...metadata,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      ...metadata.openGraph,
       type: "article",
       publishedTime: post.date,
       authors: [post.author.name],
       tags: post.tags,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
     },
   };
 }
@@ -55,22 +58,23 @@ export default async function BlogPostPage({ params }: PageProps) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    image: new URL(post.coverImage ?? "/profile.png", SITE_URL).href,
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.date,
     author: {
       "@type": "Person",
       name: post.author.name,
-      url: "https://hamsadev.com",
+      url: SITE_URL,
     },
     publisher: {
       "@type": "Person",
       name: "Hamsa Chembakath",
-      url: "https://hamsadev.com",
+      url: SITE_URL,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://hamsadev.com/blog/${post.slug}`,
+      "@id": `${SITE_URL}/blog/${post.slug}`,
     },
   };
 

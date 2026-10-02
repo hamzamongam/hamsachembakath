@@ -9,6 +9,17 @@ import { Experience } from "@/features/experience";
 import { Hero } from "@/features/hero"; // Updated import
 import { Projects } from "@/features/projects";
 import { Skills } from "@/features/skills";
+import { pageMetadata, SITE_DESCRIPTION } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Hamsa Chembakath | Senior App Architect & Full-Stack Developer",
+  SITE_DESCRIPTION,
+  "/",
+);
+// The homepage already contains the site name; avoid applying the layout suffix.
+metadata.title = {
+  absolute: "Hamsa Chembakath | Senior App Architect & Full-Stack Developer",
+};
 
 export default function Home() {
   return (

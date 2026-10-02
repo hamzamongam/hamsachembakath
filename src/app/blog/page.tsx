@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { BlogList } from "@/features/blog/components/BlogList";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog & Insights | Hamsa - Full Stack Developer",
-  description:
-    "Thoughts on web development, modern tech stacks, and current trends in the React ecosystem.",
-};
+export const metadata: Metadata = pageMetadata(
+  "Blog & Insights",
+  "Articles by Hamsa Chembakath on React, Next.js, TanStack Start, application architecture and web performance.",
+  "/blog",
+);
 
 export default function BlogPage() {
   return (

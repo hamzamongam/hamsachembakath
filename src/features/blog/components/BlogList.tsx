@@ -3,6 +3,7 @@
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import { CardSpotlight } from "@/components/ui/card-spotlight";
+import { formatBlogDate } from "../data/format-date";
 import { blogPosts } from "../data/posts";
 
 export function BlogList() {
@@ -39,7 +40,7 @@ export function BlogList() {
                 <div className="flex items-center gap-4">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {post.date}
+                    {formatBlogDate(post.date)}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
