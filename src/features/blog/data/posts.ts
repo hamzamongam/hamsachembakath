@@ -12,7 +12,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "8 min read",
     author: {
       name: "Hamsa",
-      avatar: "/avatar.jpg",
+      avatar: "/profile.webp",
     },
     tags: [
       "React 19",
@@ -132,7 +132,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "8 min read",
     author: {
       name: "Hamsa",
-      avatar: "/avatar.jpg",
+      avatar: "/profile.webp",
     },
     tags: ["React", "Next.js", "TanStack", "Web Development"],
     content: `
@@ -232,7 +232,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 min read",
     author: {
       name: "Hamsa",
-      avatar: "/avatar.jpg",
+      avatar: "/profile.webp",
     },
     tags: ["LLMO", "AI", "SEO", "Web Development"],
     content: `

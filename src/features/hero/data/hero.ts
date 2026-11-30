@@ -1,14 +1,14 @@
 import type { HeroData } from "../types/hero.types";
 
 export const heroData: HeroData = {
-  badge: "Open to Senior Frontend Roles",
+  badge: "Available within 30 Days · Open to Remote & Relocation",
   headline: {
     prefix: "Senior",
-    highlight: "React & Next.js",
+    highlight: "Frontend & Full-Stack",
     suffix: "Engineer",
   },
   subheadline:
-    "Specialize in building scalable SaaS products, high-performance web architectures, and intuitive UI systems. 7+ years of experience delivering for product-based companies.",
+    "7+ years architecting scalable SaaS platforms, high-traffic marketplaces, and type-safe web applications with React, Next.js, TanStack Start, and TypeScript.",
   actions: [
     {
       label: "View Featured Work",
@@ -16,8 +16,8 @@ export const heroData: HeroData = {
       primary: true,
     },
     {
-      label: "Download CV",
-      href: "/hamsa-chembakath-02-2026.pdf",
+      label: "Download Resume",
+      href: "/hamsa-chembakath-11-2026.pdf",
       primary: false,
     },
   ],

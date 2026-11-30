@@ -7,29 +7,18 @@ export const educationData: EducationData = {
     "My foundational qualifications and continuous pursuit of knowledge.",
   items: [
     {
-      institution: "Continuous Self-Learning",
-      qualification: "Advanced Frontend Development",
+      institution: "Continuous Engineering Learning",
+      qualification: "Modern React, Full-Stack & SaaS Architecture",
       period: "Ongoing",
       description:
-        "Advanced frontend development through self-learning, real-world projects, and online platforms. Hands-on experience with React, Next.js, TanStack ecosystem, authentication systems, and SaaS architectures.",
+        "Continuous hands-on specialization in React 19, Next.js App Router, TanStack Start, oRPC, Prisma ORM, BetterAuth, technical SEO, and scalable multi-tenant SaaS patterns.",
     },
     {
       institution: "NOVA Group of Institution - Kochi",
-      qualification: "Diploma in Web Design",
+      qualification: "Diploma in Web Design & Development",
       period: "2012 - 2013",
-      description: "Diploma in Web Design and Development.",
-    },
-    {
-      institution: "GVHSS Pullanur - Malappuram",
-      qualification: "DHSE (Plus Two)",
-      period: "2011",
-      description: "Department of Higher Secondary Education.",
-    },
-    {
-      institution: "PPMHSS Kottukara - Malappuram",
-      qualification: "SSLC",
-      period: "2009",
-      description: "Kerala State Education Board.",
+      description:
+        "Foundational diploma covering web design, frontend markup, and visual communication.",
     },
   ],
 };

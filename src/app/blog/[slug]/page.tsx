@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import { BlogPost } from "@/features/blog/components/BlogPost";
 import { blogPosts } from "@/features/blog/data/posts";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
@@ -79,13 +81,17 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Inject JSON-LD Schema metadata
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <BlogPost post={post} />
-    </>
+      <Navbar />
+      <main className="flex-1 pt-12">
+        <BlogPost post={post} />
+      </main>
+      <Footer />
+    </div>
   );
 }

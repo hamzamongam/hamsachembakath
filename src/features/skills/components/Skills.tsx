@@ -1,11 +1,4 @@
-import {
-  Database,
-  LayoutGrid,
-  Lock,
-  Sparkles,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
+import { Database, LayoutGrid, Lock, TrendingUp, Wrench } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/badge";
 import { CardSpotlight } from "@/components/ui/card-spotlight";
@@ -15,21 +8,15 @@ import { skillsData } from "../data/skills";
 const CategoryIcon = ({ name }: { name: string }) => {
   switch (name) {
     case "Frontend Core":
-      return <LayoutGrid className="h-5 w-5 text-neutral-300" />;
-    case "Styling & UI":
-      return <Database className="h-5 w-5 text-primary" />;
-    case "State & Data":
+      return <LayoutGrid className="h-5 w-5 text-primary" />;
+    case "State & Architecture":
       return <Database className="h-5 w-5 text-neutral-300" />;
-    case "Backend & Auth":
+    case "Backend & Full-Stack":
       return <Lock className="h-5 w-5 text-primary" />;
-    case "Testing & Build Tools":
-      return <Wrench className="h-5 w-5 text-neutral-300" />;
-    case "Digital Marketing & SEO":
-      return <TrendingUp className="h-5 w-5 text-primary" />;
-    case "AI & Workflow":
-      return <Sparkles className="h-5 w-5 text-primary" />;
+    case "Performance & Quality":
+      return <TrendingUp className="h-5 w-5 text-neutral-300" />;
     default:
-      return null;
+      return <Wrench className="h-5 w-5 text-neutral-300" />;
   }
 };
 
@@ -78,7 +65,7 @@ export function Skills() {
                     <Badge
                       key={skill}
                       variant="secondary"
-                      className="bg-white/5 text-neutral-450 font-normal border border-white/5 hover:border-primary/30 hover:text-primary transition-colors duration-300"
+                      className="bg-white/5 text-neutral-300 font-normal border border-white/5 hover:border-primary/30 hover:text-primary transition-colors duration-300"
                     >
                       {skill}
                     </Badge>

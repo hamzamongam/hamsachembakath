@@ -1,10 +1,10 @@
 import type { ContactData } from "../types/contact.types";
 
 export const contactData: ContactData = {
-  title: "Get in Touch",
-  subtitle: "Contact",
+  title: "Let's Work Together",
+  subtitle: "Available within 30 Days",
   description:
-    "Always open to discussing new opportunities, remote/hybrid collaborations, or just having a chat about tech. Based in Malappuram, Kerala, with close access to Kochi, Kozhikode, Koratty, and Manjeri.",
+    "Currently serving notice (≤30 days) and open to Senior Frontend & Full-Stack roles—Remote, Hybrid, or Relocation across India (Kochi, Bengaluru) and globally.",
   links: [
     {
       label: "Email Me",

@@ -29,6 +29,7 @@ export const useTerminal = () => {
       help: () => `Available commands:
   - help: Show this message
   - stack: Show tech stack JSON
+  - resume: Open latest ATS resume PDF
   - contact: Show contact info
   - clear: Clear terminal
   - whoami: About current user
@@ -38,13 +39,40 @@ export const useTerminal = () => {
       stack: () =>
         JSON.stringify(
           {
-            frontend: ["Next.js", "React", "TypeScript", "Tailwind"],
-            performance: ["Vite", "TanStack Query"],
-            tools: ["Cursor", "Antigravity", "Vibe Coding"],
+            frontend: [
+              "React 19",
+              "Next.js",
+              "TanStack Start",
+              "TypeScript",
+              "Tailwind CSS",
+            ],
+            backend: [
+              "Node.js",
+              "oRPC",
+              "Prisma ORM",
+              "PostgreSQL",
+              "BetterAuth",
+            ],
+            performance: [
+              "Core Web Vitals",
+              "SSR/ISR",
+              "TanStack Query",
+              "Technical SEO",
+            ],
+            tools: ["Vite", "Docker", "Playwright", "AI-Assisted Engineering"],
           },
           null,
           2,
         ),
+
+      resume: () => {
+        window.open(
+          "/hamsa-chembakath-11-2026.pdf",
+          "_blank",
+          "noopener,noreferrer",
+        );
+        return "Opening /hamsa-chembakath-11-2026.pdf...";
+      },
 
       contact: () => `Email: hamsa.mongam@gmail.com
 Phone: +91 9562191932

@@ -18,7 +18,7 @@ export const projectsData: ProjectsData = {
       ],
       tags: ["TanStack Start", "oRPC", "Prisma", "PostgreSQL", "Razorpay"],
       links: {
-        demo: "http://zangler.in/",
+        demo: "https://zangler.in/",
       },
     },
     {

@@ -3,7 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { TerminalOverlay } from "@/features/developer-mode";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,65 +24,59 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hamsa Chembakath | Senior App Architect & Full-Stack Developer",
+    default: SITE_TITLE,
     template: "%s | Hamsa Chembakath",
   },
   description: SITE_DESCRIPTION,
   keywords: [
     "Hamsa Chembakath",
-    "Senior Frontend Developer",
-    "Full-Stack Developer",
-    "Growth Engineer",
-    "Technical SEO",
+    "Senior Frontend Engineer",
+    "Senior React Developer",
     "Next.js Architect",
-    "SaaS Development",
+    "Full-Stack TypeScript Engineer",
     "TanStack Start",
+    "TanStack Query",
     "oRPC",
+    "Prisma ORM",
+    "BetterAuth",
+    "SaaS Development",
+    "Technical SEO",
+    "Core Web Vitals",
     "Skoohub",
-    "School Management System",
-    "PWA",
+    "Zangler",
+    "Remote React Developer",
     "Next.js Developer Kerala",
     "React Developer Kochi",
-    "Web Developer Malappuram",
-    "Freelance Developer Kozhikode",
-    "Web Design Koratty",
-    "Software Engineer Manjeri",
-    "Kerala",
-    "Malappuram",
-    "Kochi",
-    "Koratty",
-    "Kozhikode",
-    "Manjeri",
+    "Software Engineer India",
   ],
-  authors: [{ name: "Hamsa Chembakath", url: "https://www.hamsadev.com" }],
+  authors: [{ name: "Hamsa Chembakath", url: SITE_URL }],
   creator: "Hamsa Chembakath",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.hamsadev.com",
-    title: "Hamsa Chembakath | Senior App Architect & Full-Stack Developer",
-    description:
-      "Senior React, Next.js & TanStack Start Architect specialized in scalable SaaS architecture, high-performance applications, and data-driven growth. Founder of Skoohub.",
-    siteName: "Hamsa Chembakath Portfolio",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/profile.png",
-        width: 800,
-        height: 640,
-        alt: "Hamsa Chembakath Portfolio",
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamsa Chembakath | Senior App Architect & Full-Stack Developer",
-    description:
-      "Senior React, Next.js & TanStack Start Architect specialized in scalable SaaS architecture and high-performance applications.",
-    images: ["/profile.png"],
-    creator: "@hamzamongam",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/opengraph-image"],
+    creator: TWITTER_HANDLE,
   },
   icons: {
     icon: "/hamsa-favicon.svg",
+    apple: "/hamsa-favicon.png",
   },
   robots: {
     index: true,
@@ -97,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="dark scroll-smooth">
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-black text-white selection:bg-primary/30 min-h-screen flex flex-col`}
       >
@@ -109,41 +109,44 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Hamsa Chembakath",
-              url: "https://www.hamsadev.com",
-              jobTitle: "Senior App Architect & Full-Stack Developer",
+              url: SITE_URL,
+              jobTitle: "Senior Frontend & Full-Stack Engineer",
               sameAs: [
                 "https://www.linkedin.com/in/hamsa-c-671569190/",
                 "https://github.com/hamsachembakath",
               ],
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Valapprakandi (H), Cheruputhoor, Mongam PO",
                 addressLocality: "Malappuram",
                 addressRegion: "Kerala",
-                postalCode: "673642",
                 addressCountry: "IN",
               },
               areaServed: [
+                { "@type": "Place", name: "Remote / Global" },
                 { "@type": "AdministrativeArea", name: "Kerala" },
-                { "@type": "City", name: "Malappuram" },
                 { "@type": "City", name: "Kochi" },
-                { "@type": "City", name: "Kozhikode" },
-                { "@type": "City", name: "Manjeri" },
-                { "@type": "City", name: "Koratty" },
+                { "@type": "City", name: "Bengaluru" },
               ],
               knowsAbout: [
                 "React",
                 "Next.js",
                 "TypeScript",
                 "Frontend Architecture",
+                "Full-Stack Development",
                 "SaaS",
                 "Technical SEO",
-                "Digital Growth",
+                "Core Web Vitals",
                 "TanStack Start",
                 "oRPC",
                 "Prisma",
+                "PostgreSQL",
               ],
               worksFor: [
+                {
+                  "@type": "Organization",
+                  name: "Maple Tech Space",
+                  roleName: "Senior React / Next.js Developer",
+                },
                 {
                   "@type": "Organization",
                   name: "Skoohub",
@@ -151,7 +154,7 @@ export default function RootLayout({
                 },
                 {
                   "@type": "Organization",
-                  name: "CPL Arena",
+                  name: "Zangler",
                   roleName: "Full-Stack Developer",
                 },
               ],
@@ -164,32 +167,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "Hamsa Chembakath - Freelance Web Developer & Architect",
-              image: "https://www.hamsadev.com/profile.png",
-              url: "https://www.hamsadev.com",
-              telephone: "+919562191932",
-              priceRange: "$$$",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Valapprakandi (H), Cheruputhoor, Mongam PO",
-                addressLocality: "Malappuram",
-                addressRegion: "Kerala",
-                postalCode: "673642",
-                addressCountry: "IN",
+              "@type": "WebSite",
+              name: SITE_NAME,
+              url: SITE_URL,
+              author: {
+                "@type": "Person",
+                name: "Hamsa Chembakath",
               },
-              areaServed: [
-                "Kerala",
-                "Malappuram",
-                "Kochi",
-                "Kozhikode",
-                "Manjeri",
-                "Koratty",
-              ],
-              sameAs: [
-                "https://www.linkedin.com/in/hamsa-c-671569190/",
-                "https://github.com/hamsachembakath",
-              ],
             }),
           }}
         />

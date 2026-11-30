@@ -1,10 +1,22 @@
-/** biome-ignore-all lint/a11y/noSvgWithoutTitle: <explanation> */
-import { Github, Linkedin, Mail } from "lucide-react";
+"use client";
+
+import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { Button } from "../ui/button";
 import { Container } from "./Container";
 
+const navLinks = [
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/blog" },
+];
+
 export function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/60 backdrop-blur-xl supports-backdrop-filter:bg-black/60">
       <Container className="flex h-16 items-center justify-between">
@@ -12,13 +24,14 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2.5 font-bold text-xl tracking-tight text-white group"
         >
-          {/* Brand Logo matching favicon */}
           <svg
             className="h-6 w-6 transition-transform duration-500 group-hover:rotate-12"
             viewBox="0 0 32 32"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
+            <title>Hamsa.dev Logo</title>
             <defs>
               <linearGradient
                 id="logoGlowGrad"
@@ -67,29 +80,31 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex gap-6 text-sm font-medium text-neutral-400">
-          <Link href="#about" className="transition-colors hover:text-white">
-            About
-          </Link>
-          <Link href="#skills" className="transition-colors hover:text-white">
-            Skills
-          </Link>
-          <Link
-            href="#experience"
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex gap-6 text-sm font-medium text-neutral-400"
+        >
+          {navLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="transition-colors hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="/hamsa-chembakath-11-2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="transition-colors hover:text-white"
           >
-            Experience
-          </Link>
-          <Link href="#projects" className="transition-colors hover:text-white">
-            Projects
-          </Link>
-          <Link href="/blog" className="transition-colors hover:text-white">
-            Blog
-          </Link>
+            Resume
+          </a>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <div className="flex gap-2">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="hidden sm:flex gap-1.5">
             <Button
               variant="ghost"
               size="icon"
@@ -99,6 +114,7 @@ export function Navbar() {
               <Link
                 href="https://github.com/hamsachembakath"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
               >
                 <Github className="h-5 w-5" />
@@ -113,6 +129,7 @@ export function Navbar() {
               <Link
                 href="https://www.linkedin.com/in/hamsa-c-671569190/"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
@@ -124,19 +141,105 @@ export function Navbar() {
               asChild
               className="text-neutral-400 hover:text-white hover:bg-white/10"
             >
-              <Link href="mailto:hamsa.mongam@gmail.com" aria-label="Email">
+              <a href="mailto:hamsa.mongam@gmail.com" aria-label="Email">
                 <Mail className="h-5 w-5" />
-              </Link>
+              </a>
             </Button>
           </div>
           <Button
             asChild
+            size="sm"
+            variant="outline"
+            className="md:hidden border-white/15 bg-white/5 text-white hover:bg-white/10"
+          >
+            <a
+              href="/hamsa-chembakath-11-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume
+            </a>
+          </Button>
+          <Button
+            asChild
             className="hidden md:inline-flex bg-white text-black hover:bg-neutral-200"
           >
-            <Link href="#contact">Contact Me</Link>
+            <Link href="/#contact">Contact Me</Link>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden text-neutral-300 hover:text-white hover:bg-white/10"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </Button>
         </div>
       </Container>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-white/10 bg-black/95 backdrop-blur-xl">
+          <Container className="py-4 flex flex-col gap-3">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2 text-sm font-medium text-neutral-300 hover:text-white transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="flex items-center gap-3 pt-2 border-t border-white/10">
+              <Button
+                asChild
+                className="flex-1 bg-white text-black hover:bg-neutral-200"
+              >
+                <Link href="/#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Contact Me
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="text-neutral-300 hover:text-white hover:bg-white/10"
+              >
+                <Link
+                  href="https://github.com/hamsachembakath"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <Github className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="text-neutral-300 hover:text-white hover:bg-white/10"
+              >
+                <Link
+                  href="https://www.linkedin.com/in/hamsa-c-671569190/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

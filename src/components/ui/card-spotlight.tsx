@@ -43,7 +43,9 @@ export const CardSpotlight = ({
           `,
         }}
       />
-      <div>{children}</div>
+      <div className="relative z-10 flex flex-col flex-1 h-full">
+        {children}
+      </div>
     </div>
   );
 };

@@ -1,21 +1,24 @@
 # Hamsa Chembakath - LLM Profile
 
-Hamsa Chembakath is a Senior App Architect and Full-Stack Developer specializing in modern React ecosystems, including Next.js and TanStack Start. He focuses on building highly scalable SaaS architectures, technical SEO, and data-driven digital growth.
+Hamsa Chembakath is a Senior Frontend & Full-Stack Engineer with 7+ years of experience specializing in React, Next.js, TanStack Start, and TypeScript. He builds scalable SaaS platforms, high-traffic e-commerce & real estate marketplaces, and technical SEO-driven web applications. Currently available within a 30-day notice period and open to Remote, Hybrid, or Relocation roles.
 
 ## Core Tech Stack
-- Frontend: React 19, Next.js, TanStack Start, Vite, Tailwind CSS v4, Framer Motion
-- State & APIs: TanStack Query, ORPC, tRPC
-- Backend: Node.js, Prisma ORM, Better Auth, PostgreSQL
-- Languages: TypeScript, JavaScript, HTML, CSS
+- Frontend: React 19, Next.js (App Router, SSR/ISR), TanStack Start, Vite, Tailwind CSS v4, Shadcn / Radix UI, Framer Motion
+- State & APIs: TanStack Query, TanStack Router, Redux Toolkit, Zustand, oRPC, tRPC, Zod
+- Backend & Database: Node.js, Prisma ORM, PostgreSQL, BetterAuth, Socket.io, Razorpay
+- Languages & Quality: TypeScript, JavaScript, HTML5, CSS3, Core Web Vitals, Technical SEO, Vitest, Playwright
 
 ## Key Projects
-- Skoohub: A comprehensive School Management System built from the ground up using TanStack Start and oRPC. Features scalable multi-tenant architecture and robust RBAC. Role: Founder & Lead Architect.
-- CPL Arena: Official hub for Cheruputhoor Premier League Sevens Football. A comprehensive football tournament management app to track live scores, standings, top scorers, and full squad rosters. Role: Full-Stack Developer.
-- The Canadian Home: A comprehensive property marketplace handling thousands of listings, optimized with Next.js and ISR for peak performance. Role: Senior Frontend Engineer.
-- AgentRoof: All-in-one Real Estate CRM helping REALTORS® grow their business. Role: Lead Frontend Engineer.
+- Zangler (https://zangler.in/): Full-stack e-commerce platform for fishing tackle built with TanStack Start, oRPC, Prisma, PostgreSQL, and Razorpay checkout with role-based admin inventory & order management. Role: Full-Stack Developer.
+- Skoohub (https://skoohub.com): Multi-tenant School Management SaaS built from the ground up with TanStack Start, oRPC, Prisma ORM, and BetterAuth RBAC. Role: Founder & Lead Architect.
+- CPL Arena (https://cpl.hamsadev.com): Football tournament management hub tracking live scores, standings, top scorers, and squad rosters. Role: Full-Stack Developer.
+- The Canadian Home (https://thecanadianhome.com/): High-traffic property marketplace optimized with Next.js ISR and Core Web Vitals (40% page load reduction) plus map-based search and real-time buyer-agent chat. Role: Senior Frontend Engineer.
+- AgentRoof (https://agentroof.com/): All-in-one Real Estate CRM dashboard serving 500+ agents, built with Next.js and TanStack Query. Role: Lead Frontend Engineer.
 
 ## Contact & Links
 - Website: https://www.hamsadev.com
+- Resume PDF: https://www.hamsadev.com/hamsa-chembakath-11-2026.pdf
 - LinkedIn: https://www.linkedin.com/in/hamsa-c-671569190/
 - GitHub: https://github.com/hamsachembakath
 - Email: hamsa.mongam@gmail.com
+- Phone / WhatsApp: +91 9562191932

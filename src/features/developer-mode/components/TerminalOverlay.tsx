@@ -29,11 +29,14 @@ export function TerminalOverlay() {
     <>
       {/* Floating Toggle Button */}
       <motion.button
+        type="button"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="Toggle developer terminal"
+        title="Developer Terminal (Ctrl+J)"
         className="fixed bottom-6 right-6 z-50 p-4 bg-black border border-white/20 rounded-full shadow-2xl hover:border-primary/50 text-white transition-colors"
       >
         <Terminal className="w-6 h-6" />
@@ -63,6 +66,7 @@ export function TerminalOverlay() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close terminal"
                 className="text-neutral-400 hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />

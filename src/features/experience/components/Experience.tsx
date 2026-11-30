@@ -16,7 +16,8 @@ function ExperienceCard({
   job: ExperienceItem;
   index: number;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
+  // Keep recent roles expanded by default so recruiters see key impact immediately.
+  const [isOpen, setIsOpen] = useState(index < 2);
 
   return (
     <motion.div
@@ -36,15 +37,11 @@ function ExperienceCard({
       {/* Content Card */}
       <div
         className={`ml-16 md:ml-0 md:w-1/2 ${
-          index % 2 === 0 ? "md:pl-12" : "md:pr-12 md:text-right"
+          index % 2 === 0 ? "md:pl-12" : "md:pr-12"
         }`}
       >
         <div className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/20 transition-colors duration-300">
-          <div
-            className={`flex flex-col gap-2 mb-4 ${
-              index % 2 === 0 ? "items-start" : "md:items-end"
-            }`}
-          >
+          <div className="flex flex-col items-start gap-2 mb-4">
             <div className="flex items-center gap-2">
               <Badge
                 variant="secondary"
@@ -67,11 +64,7 @@ function ExperienceCard({
                 transition={{ duration: 0.3 }}
                 className="overflow-hidden"
               >
-                <ul
-                  className={`space-y-2 text-neutral-400 leading-relaxed text-sm list-disc pb-4 ${
-                    index % 2 === 0 ? "pl-4 text-left" : "md:list-none md:pl-0"
-                  }`}
-                >
+                <ul className="space-y-2 text-neutral-400 leading-relaxed text-sm list-disc pl-4 text-left pb-4">
                   {job.points.map((point) => (
                     // Using point content as key if unique, otherwise fallback to index if duplicates exist
                     // (Assuming unique points for now to satisfy lint, or better, use index if static list)

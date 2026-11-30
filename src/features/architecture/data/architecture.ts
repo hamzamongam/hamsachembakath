@@ -18,7 +18,7 @@ export const architectureData: ArchitectureData = {
         "Leveraging TypeScript's full potential with strict mode, Zod for validation, and automated testing (Vitest/Jest) to catch errors before they reach production.",
     },
     {
-      title: "Server & Client Simbiosis",
+      title: "Server & Client Symbiosis",
       description:
         "Utilizing Next.js App Router to perfectly balance Server Components for performance and Client Components for interactivity. Data fetching is optimized with TanStack Query.",
     },

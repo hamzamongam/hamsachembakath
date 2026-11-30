@@ -45,50 +45,68 @@ export function About() {
               ))}
             </div>
           </div>
-          <div className="relative w-full max-w-md mx-auto aspect-square sm:aspect-4/5 lg:aspect-square max-h-[500px] lg:max-h-[600px] group">
-            {/* Background Glow */}
-            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            {/* Animated Gradient Border Overlay */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 p-[1px] group-hover:from-cyan-500 group-hover:via-blue-500 group-hover:to-purple-500 transition-all duration-700 shadow-2xl">
-              <div className="relative w-full h-full rounded-2xl bg-muted overflow-hidden">
-                {/* Banner Accent */}
-                <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-transparent via-primary/50 to-transparent z-20 opacity-50 group-hover:opacity-100 transition-opacity" />
+          <div className="relative w-full max-w-lg mx-auto">
+            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 blur-2xl opacity-75 pointer-events-none" />
+            <div className="relative rounded-2xl border border-white/10 bg-neutral-900/70 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-wider text-cyan-400">
+                    Career Snapshot
+                  </p>
+                  <h3 className="text-xl font-bold text-white mt-1">
+                    Production Impact &amp; Availability
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-medium text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Notice &le;30 Days
+                </span>
+              </div>
 
-                {/* Darker Shade Overlays */}
-                <div className="absolute inset-0 bg-black/40 z-10 hover:bg-black/10 transition-colors duration-500" />
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/50 to-transparent z-10" />
-
-                {/* biome-ignore lint/performance/noImgElement: Custom onError fallback is implemented */}
-                <img
-                  src="/profile.webp"
-                  alt="Hamsa Chembakath"
-                  className="object-cover w-full h-full grayscale transition-all duration-700 hover:grayscale-0 hover:scale-[1.03]"
-                  onError={(e) => {
-                    if (e.currentTarget.src.endsWith(".webp")) {
-                      e.currentTarget.src = "/profile.png";
-                    } else {
-                      e.currentTarget.style.display = "none";
-                      const fallback = e.currentTarget.nextElementSibling;
-                      if (fallback) {
-                        fallback.classList.remove("hidden");
-                        fallback.classList.add("flex");
-                      }
-                    }
-                  }}
-                />
-                
-                {/* Fallback if image missing */}
-                <div className="hidden absolute inset-0 items-center justify-center bg-linear-to-br from-background to-muted z-0">
-                  <div className="text-center p-8">
-                    <div className="text-4xl font-bold text-foreground/10 select-none">
-                      GROWTH
-                    </div>
-                    <div className="text-4xl font-bold text-foreground/10 select-none">
-                      ENGINEERING
-                    </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-xl bg-white/5 border border-white/5 p-4">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                    7+ Years
+                  </div>
+                  <div className="text-xs text-neutral-400 mt-1">
+                    Frontend &amp; Full-Stack Delivery
                   </div>
                 </div>
+                <div className="rounded-xl bg-white/5 border border-white/5 p-4">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400">
+                    40% Faster
+                  </div>
+                  <div className="text-xs text-neutral-400 mt-1">
+                    Page Load via Next.js ISR
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/5 p-4">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                    500+ Agents
+                  </div>
+                  <div className="text-xs text-neutral-400 mt-1">
+                    Served on AgentRoof CRM
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/5 p-4">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-purple-400">
+                    3 Apps
+                  </div>
+                  <div className="text-xs text-neutral-400 mt-1">
+                    Unified Reusable Design System
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-black/40 border border-white/5 p-4 space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                  Preferred Roles &amp; Work Mode
+                </div>
+                <p className="text-sm text-neutral-300 leading-relaxed">
+                  Senior Frontend / Full-Stack Engineer (React, Next.js,
+                  TanStack Start, TypeScript) &middot; Open to Remote, Hybrid,
+                  or Relocation (Kochi, Bengaluru, UAE, Global).
+                </p>
               </div>
             </div>
           </div>

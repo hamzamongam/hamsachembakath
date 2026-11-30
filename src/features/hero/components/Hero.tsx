@@ -20,16 +20,16 @@ export function Hero() {
   // We'll alternate these in the typewriter, but for now let's just use the first dynamic line or construct a single sentence.
   // Actually, let's keep it simple and just type out the role for now.
   const typewriterContent = [
-    { text: "Building", className: "text-neutral-400" },
-    { text: "digital", className: "text-neutral-400" },
-    { text: "experiences", className: "text-neutral-400" },
-    { text: "that", className: "text-neutral-400" },
-    { text: "matter.", className: "text-cyan-400 font-bold" },
+    { text: "Architecting", className: "text-neutral-400" },
+    { text: "fast,", className: "text-neutral-400" },
+    { text: "type-safe", className: "text-neutral-400" },
+    { text: "web", className: "text-neutral-400" },
+    { text: "products.", className: "text-cyan-400 font-bold" },
   ];
 
   return (
     <section className="relative overflow-hidden w-full antialiased">
-      <AuroraBackground className="py-20 md:py-32 lg:py-48 h-auto min-h-screen">
+      <AuroraBackground className="pt-28 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24 h-auto min-h-screen">
         <Spotlight
           className="-top-40 left-0 md:left-60 md:-top-20 z-10"
           fill="white"
@@ -39,52 +39,33 @@ export function Hero() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
             {/* Left Column: Text Content */}
             <div className="flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-              >
+              <div>
                 <Badge
                   variant="secondary"
-                  className="mb-8 px-4 py-1.5 text-sm font-medium border border-cyan-500/20 bg-cyan-500/5 text-cyan-300 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.15)]"
+                  className="mb-6 px-4 py-1.5 text-sm font-medium border border-cyan-500/20 bg-cyan-500/5 text-cyan-300 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.15)]"
                 >
                   {badge}
                 </Badge>
-              </motion.div>
+              </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl text-white mb-6 break-words"
-              >
+              <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl text-white mb-6 break-words">
                 {headline.prefix}{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 block sm:inline">
                   {headline.highlight}
                 </span>{" "}
                 {headline.suffix}
-              </motion.h1>
+              </h1>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-2 mb-8 text-base sm:text-xl md:text-2xl font-mono min-h-[1.5em] text-neutral-300"
-              >
+              <div className="mt-1 mb-6 text-base sm:text-xl md:text-2xl font-mono min-h-[1.5em] text-neutral-300">
                 <TypewriterEffect
                   words={typewriterContent}
                   cursorClassName="bg-cyan-500"
                 />
-              </motion.div>
+              </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="max-w-xl text-base md:text-lg text-neutral-400 mb-10 leading-relaxed"
-              >
+              <p className="max-w-xl text-base md:text-lg text-neutral-400 mb-8 leading-relaxed">
                 {subheadline}
-              </motion.p>
+              </p>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -148,7 +129,7 @@ export function Hero() {
                 <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/5 shadow-2xl bg-neutral-900/50 backdrop-blur-sm grayscale-[20%] hover:grayscale-0 transition-all duration-500 group">
                   <Image
                     src={profileImage}
-                    alt="Hamsa Chembakath - Senior Frontend Engineer"
+                    alt="Hamsa Chembakath - Senior Frontend and Full-Stack Engineer"
                     fill
                     className="object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
                     priority
@@ -165,8 +146,8 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="mt-24 w-full flex flex-col items-center"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-16 lg:mt-20 w-full flex flex-col items-center"
           >
             <p className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-6">
               {techStack.title}

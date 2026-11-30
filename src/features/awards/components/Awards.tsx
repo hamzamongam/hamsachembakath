@@ -36,7 +36,7 @@ export function Awards() {
               <AwardIcon className="w-12 h-12 text-cyan-400 group-hover:text-purple-400 transition-colors duration-500" />
             </div>
             <div>
-              <h2 className="text-2xl md:text-3.5xl font-bold text-white mb-2 tracking-wide group-hover:text-cyan-300 transition-colors duration-500">
+              <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 tracking-wide group-hover:text-cyan-300 transition-colors duration-500">
                 {title}
               </h2>
               <p className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 font-semibold mb-4 text-lg">

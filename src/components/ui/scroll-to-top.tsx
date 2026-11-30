@@ -39,7 +39,7 @@ export function ScrollToTop() {
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          className="fixed bottom-8 right-8 z-50"
+          className="fixed bottom-24 right-6 z-40"
         >
           <Button
             size="icon"

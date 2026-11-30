@@ -10,7 +10,8 @@ export function Footer() {
             <span className="font-medium text-white">Hamsa Chembakath</span>.
           </p>
           <p className="text-xs text-neutral-500">
-            Senior Next.js Developer serving Kerala (Malappuram, Kochi, Kozhikode, Koratty, Manjeri)
+            Senior Frontend & Full-Stack Engineer · Open to Remote, Hybrid &
+            Relocation
           </p>
         </div>
         <p className="text-sm">
