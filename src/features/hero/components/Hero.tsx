@@ -51,7 +51,19 @@ export function Hero() {
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl text-white mb-6 break-words">
                 {headline.prefix}{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 block sm:inline">
-                  {headline.highlight}
+                  {/* Keep hyphenated words (e.g. "Full-Stack") on one line so
+                      narrow screens don't break them at the hyphen. */}
+                  {headline.highlight.split(" ").map((word, i) => (
+                    // Words in the static headline are unique, so they serve as keys.
+                    <span key={word}>
+                      {i > 0 && " "}
+                      {word.includes("-") ? (
+                        <span className="whitespace-nowrap">{word}</span>
+                      ) : (
+                        word
+                      )}
+                    </span>
+                  ))}
                 </span>{" "}
                 {headline.suffix}
               </h1>

@@ -127,7 +127,7 @@ export function Navbar() {
               className="text-neutral-400 hover:text-white hover:bg-white/10"
             >
               <Link
-                href="https://www.linkedin.com/in/hamsa-c-671569190/"
+                href="https://www.linkedin.com/in/hamzamongam/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -228,7 +228,7 @@ export function Navbar() {
                 className="text-neutral-300 hover:text-white hover:bg-white/10"
               >
                 <Link
-                  href="https://www.linkedin.com/in/hamsa-c-671569190/"
+                  href="https://www.linkedin.com/in/hamzamongam/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"

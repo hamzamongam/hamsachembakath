@@ -5,6 +5,10 @@ export const SITE_NAME = "Hamsa Chembakath Portfolio";
 export const SITE_TITLE =
   "Hamsa Chembakath | Senior Frontend & Full-Stack Engineer";
 export const TWITTER_HANDLE = "@hamzamongam";
+export const PERSON_NAME = "Hamsa Chembakath";
+// Stable JSON-LD identifiers so every page's schema points at the same entities.
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SITE_DESCRIPTION =
   "Senior Frontend & Full-Stack Engineer (React, Next.js, TanStack Start, TypeScript) with 7+ years building scalable SaaS products, e-commerce platforms, and fast web apps. Open to Remote & Relocation.";
 

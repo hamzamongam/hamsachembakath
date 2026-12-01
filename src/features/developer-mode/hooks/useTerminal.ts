@@ -76,7 +76,9 @@ export const useTerminal = () => {
 
       contact: () => `Email: hamsa.mongam@gmail.com
 Phone: +91 9562191932
-WhatsApp: https://wa.me/919562191932`,
+WhatsApp: https://wa.me/919562191932
+LinkedIn: https://www.linkedin.com/in/hamzamongam/
+GitHub: https://github.com/hamsachembakath`,
 
       whoami: () => "User: Visitor\nRole: Guest\nLocation: Internet",
 

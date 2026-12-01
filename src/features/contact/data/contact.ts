@@ -13,7 +13,7 @@ export const contactData: ContactData = {
     },
     {
       label: "LinkedIn Profile",
-      href: "https://www.linkedin.com/in/hamsa-c-671569190/",
+      href: "https://www.linkedin.com/in/hamzamongam/",
       iconName: "Linkedin",
     },
     {

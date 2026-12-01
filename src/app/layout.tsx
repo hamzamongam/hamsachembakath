@@ -4,11 +4,14 @@ import "./globals.css";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { TerminalOverlay } from "@/features/developer-mode";
 import {
+  PERSON_ID,
+  PERSON_NAME,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
   TWITTER_HANDLE,
+  WEBSITE_ID,
 } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -108,11 +111,13 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Hamsa Chembakath",
+              "@id": PERSON_ID,
+              name: PERSON_NAME,
               url: SITE_URL,
+              image: `${SITE_URL}/profile.png`,
               jobTitle: "Senior Frontend & Full-Stack Engineer",
               sameAs: [
-                "https://www.linkedin.com/in/hamsa-c-671569190/",
+                "https://www.linkedin.com/in/hamzamongam/",
                 "https://github.com/hamsachembakath",
               ],
               address: {
@@ -141,23 +146,17 @@ export default function RootLayout({
                 "Prisma",
                 "PostgreSQL",
               ],
+              // schema.org Role pattern: roleName lives on an OrganizationRole
+              // that wraps the Organization, not on the Organization itself.
               worksFor: [
-                {
-                  "@type": "Organization",
-                  name: "Maple Tech Space",
-                  roleName: "Senior React / Next.js Developer",
-                },
-                {
-                  "@type": "Organization",
-                  name: "Skoohub",
-                  roleName: "Founder & Lead Architect",
-                },
-                {
-                  "@type": "Organization",
-                  name: "Zangler",
-                  roleName: "Full-Stack Developer",
-                },
-              ],
+                ["Maple Tech Space", "Senior React / Next.js Developer"],
+                ["Skoohub", "Founder & Lead Architect"],
+                ["Zangler", "Full-Stack Developer"],
+              ].map(([name, roleName]) => ({
+                "@type": "OrganizationRole",
+                roleName,
+                worksFor: { "@type": "Organization", name },
+              })),
             }),
           }}
         />
@@ -168,16 +167,18 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
+              "@id": WEBSITE_ID,
               name: SITE_NAME,
               url: SITE_URL,
-              author: {
-                "@type": "Person",
-                name: "Hamsa Chembakath",
-              },
+              // Reference the Person entity above instead of redefining it.
+              author: { "@id": PERSON_ID },
             }),
           }}
         />
-        <div className="flex flex-col min-h-screen">
+        {/* overflow-x-clip: decorative glow blobs extend past the viewport edge;
+            clip them so phones don't get a wider-than-screen layout.
+            (clip, unlike hidden, doesn't create a scroll container.) */}
+        <div className="flex flex-col min-h-screen overflow-x-clip">
           {children}
           <ScrollToTop />
           <TerminalOverlay />

@@ -11,7 +11,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-05-31",
     readTime: "8 min read",
     author: {
-      name: "Hamsa",
+      name: "Hamsa Chembakath",
       avatar: "/profile.webp",
     },
     tags: [
@@ -131,7 +131,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-01-15",
     readTime: "8 min read",
     author: {
-      name: "Hamsa",
+      name: "Hamsa Chembakath",
       avatar: "/profile.webp",
     },
     tags: ["React", "Next.js", "TanStack", "Web Development"],
@@ -231,7 +231,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-01-16",
     readTime: "5 min read",
     author: {
-      name: "Hamsa",
+      name: "Hamsa Chembakath",
       avatar: "/profile.webp",
     },
     tags: ["LLMO", "AI", "SEO", "Web Development"],
